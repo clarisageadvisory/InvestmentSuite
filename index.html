@@ -721,6 +721,8 @@ footer::before{
   #markets{padding-top:60px;}
 }
 
+@media(min-width:1000px){#ipo-grid{grid-template-columns:repeat(4,1fr);gap:18px}}
+@media(min-width:640px) and (max-width:999px){#ipo-grid{grid-template-columns:repeat(2,1fr)}}
 </style>
 <link rel="stylesheet" href="theme.css">
 </head>
@@ -2697,6 +2699,9 @@ function fmtNum(n){return Number(n).toLocaleString('en-US',{minimumFractionDigit
 
   /* ---------- IPO OFFERINGS (curated \u2014 EDIT this list) ---------- */
   var IPO_LIST=[
+    {co:'Fidelity Bank Ghana PLC (FBG)', sector:'Banking', status:'listed', badge:'Now Trading',
+     meta:[['Listed','21 December 2026'],['Raised','GH\u20b51.65 billion'],['Offer price','GH\u20b510.00'],['Recent price','GH\u20b59.98, 30 Dec 2026'],['Board','GSE Main']],
+     note:'The largest equity offer by a bank on the GSE. GH\u20b5250 million of it is new capital for the bank; existing shareholders sold the rest.'},
     {co:'Kasapreko PLC', sector:'Beverages & Consumer Goods', status:'listed', badge:'Now Trading',
      meta:[['Offer size','GH\u20b5700 million'],['Type','Initial Public Offering'],['Recent price','GH\u20b51.80, 31 Dec 2026'],['Board','GSE Main']],
      note:'One of the largest consumer goods IPOs on the GSE; proceeds aimed at capacity expansion.'},
