@@ -1160,10 +1160,10 @@ footer::before{
   <div class="mkt-row mkt-index-row">
     <div class="mkt-card mkt-card-dark">
       <div class="mkt-eyebrow"><span class="mkt-live-dot"></span> GSE Composite Index</div>
-      <div class="mkt-index-val" id="gse-ci-val">14,647.24</div>
-      <div class="mkt-index-sub" id="gse-ci-chg">+0.30% today</div>
+      <div class="mkt-index-val" id="gse-ci-val">14,131.98</div>
+      <div class="mkt-index-sub" id="gse-ci-chg">+0.15% on the day</div>
       <div class="mkt-breadth" id="gse-breadth"></div>
-      <div class="mkt-index-sub" id="gse-stamp" style="margin-top:18px;">As of 16 Jun 2026 · <a href="https://afx.kwayisi.org/gse/" target="_blank" rel="noopener">verify live</a></div>
+      <div class="mkt-index-sub" id="gse-stamp" style="margin-top:18px;">As of 30 Dec 2026 · <a href="https://afx.kwayisi.org/gse/" target="_blank" rel="noopener">verify live</a></div>
     </div>
     <div class="mkt-card">
       <div class="mkt-card-header">
@@ -2611,6 +2611,7 @@ window.addEventListener('load', () => { setTimeout(loadLiveRates, 250); });
 /* ===================== GHANA MARKETS ===================== */
 (function(){
   var MKT_PROXIES = [
+    function(u){return u;}, // direct first, relays as backup
     function(u){return 'https://corsproxy.io/?'+encodeURIComponent(u);},
     function(u){return 'https://api.allorigins.win/raw?url='+encodeURIComponent(u);},
     function(u){return 'https://api.codetabs.com/v1/proxy?quest='+u;}
@@ -2641,11 +2642,12 @@ function fmtNum(n){return Number(n).toLocaleString('en-US',{minimumFractionDigit
   var GSE_API='https://dev.kwayisi.org/apis/gse/live';
   var GSE_PAGE='https://afx.kwayisi.org/gse/';
   /* EDIT this if the live index read is unavailable: */
-  var INDEX_FALLBACK={value:'14,647.24', chg:'+0.30% today', asOf:'16 Jun 2026'};
+  var INDEX_FALLBACK={value:'14,131.98', chg:'+0.15% on the day', asOf:'30 Dec 2026'};
   var GSE_CACHE='clarisage_gse_v1';
 
   function renderGSE(rows, stamp, live){
-    rows=(rows||[]).filter(function(r){return r&&r.name;});
+    // The source gives the change in cedis, so convert it to a percentage of the previous price
+    rows=(rows||[]).filter(function(r){return r&&r.name;}).map(function(r){ var prev=r.price-(r.change||0); return {name:r.name,price:r.price,volume:r.volume,change:prev>0?(r.change||0)/prev*100:0}; });
     if(!rows.length) return;
     var sorted=rows.slice().sort(function(a,b){return (b.change||0)-(a.change||0);});
     var gain=sorted[0], lose=sorted[sorted.length-1];
@@ -2655,7 +2657,7 @@ function fmtNum(n){return Number(n).toLocaleString('en-US',{minimumFractionDigit
     var unch=rows.length-adv-dec;
     function mover(label,m){ if(!m)return ''; var up=(m.change||0)>=0; return '<div class="mkt-mover"><div class="mkt-mover-label">'+label+'</div><div class="mkt-mover-sym">'+esc(m.name)+'</div><div class="mkt-mover-chg '+(up?'mkt-chg-up':'mkt-chg-down')+'">'+(up?'+':'')+(m.change||0).toFixed(2)+'%</div></div>'; }
     var mv=document.getElementById('gse-movers'); if(mv) mv.innerHTML=mover('Top Gainer',gain)+mover('Top Loser',lose)+mover('Most Active',active);
-    var br=document.getElementById('gse-breadth'); if(br) br.innerHTML='<span>\u25b2 '+adv+' up</span><span>\u25bc '+dec+' down</span><span>\u25cf '+unch+' flat</span>';
+    var br=document.getElementById('gse-breadth'); if(br) br.innerHTML='<span>'+adv+' up</span><span>'+dec+' down</span><span>'+unch+' unchanged</span>';
     var tb=document.getElementById('gse-board');
     if(tb) tb.innerHTML=sorted.map(function(r){ var up=(r.change||0)>=0; return '<tr><td class="mkt-sym">'+esc(r.name)+'</td><td class="mkt-num">'+fmtNum(r.price)+'</td><td class="mkt-num '+(up?'mkt-chg-up':'mkt-chg-down')+'">'+(up?'+':'')+(r.change||0).toFixed(2)+'%</td><td class="mkt-num">'+fmtVol(r.volume)+'</td></tr>'; }).join('');
     var bs=document.getElementById('gse-board-stamp'); if(bs) bs.textContent=(live?'Live \u00b7 ':'Last saved \u00b7 ')+stamp;
@@ -2695,11 +2697,11 @@ function fmtNum(n){return Number(n).toLocaleString('en-US',{minimumFractionDigit
 
   /* ---------- IPO OFFERINGS (curated \u2014 EDIT this list) ---------- */
   var IPO_LIST=[
-    {co:'Kasapreko PLC', sector:'Beverages & Consumer Goods', status:'closed', badge:'Recently Closed',
-     meta:[['Offer size','GH\u20b5700 million'],['Type','Initial Public Offering'],['Closed','1 June 2026'],['Board','GSE Main']],
+    {co:'Kasapreko PLC', sector:'Beverages & Consumer Goods', status:'listed', badge:'Now Trading',
+     meta:[['Offer size','GH\u20b5700 million'],['Type','Initial Public Offering'],['Recent price','GH\u20b51.80, 31 Dec 2026'],['Board','GSE Main']],
      note:'One of the largest consumer goods IPOs on the GSE; proceeds aimed at capacity expansion.'},
     {co:'ZEN Petroleum Holdings (ZEN)', sector:'Oil Marketing', status:'listed', badge:'Now Trading',
-     meta:[['Listed','April 2026'],['Recent price','\u2248 GH\u20b59.68'],['Board','GSE Main'],['Note','A standout 2026 debut']],
+     meta:[['Listed','April 2026'],['Recent price','GH\u20b58.33, 31 Dec 2026'],['Board','GSE Main'],['Note','A standout 2026 debut']],
      note:'Among the strongest new listings of 2026, with a notable post IPO rally.'},
     {co:'First Atlantic Bank PLC (FAB)', sector:'Banking', status:'listed', badge:'Listed',
      meta:[['Listed','19 December 2025'],['Board','GSE Main'],['Sector','Commercial banking']],
@@ -2721,9 +2723,9 @@ function fmtNum(n){return Number(n).toLocaleString('en-US',{minimumFractionDigit
     {url:'https://citinewsroom.com/category/business/feed/', src:'Citi Business'}
   ];
   var NEWS_FALLBACK=[
-    {title:'Kasapreko PLC closes GH\u20b5700 million IPO on the Ghana Stock Exchange', src:'Market wire', link:'https://afx.kwayisi.org/gse/', date:null},
-    {title:'ZEN Petroleum among 2026\u2019s strongest GSE debuts as shares rally', src:'Market wire', link:'https://afx.kwayisi.org/gse/', date:null},
-    {title:'Bank of Ghana urges more banks to list on the Ghana Stock Exchange', src:'Market wire', link:'https://www.african-markets.com/en/stock-markets/gse', date:null}
+    {title:'GSE Composite Index closes at 14,131.98', src:'3News', link:'https://3news.com/business/finance/gse-wrap-wednesday-30-december-2026', date:new Date('2026-12-30')},
+    {title:'One year Treasury bill rate reaches 9.98%', src:'News Ghana', link:'https://newsghana.com.gh/one-year-treasury-bill-rate-9-98-percent/', date:new Date('2026-12-24')},
+    {title:'Bank of Ghana cuts its policy rate to 11%', src:'Graphic Online', link:'https://www.graphic.com.gh/business/business-news/bank-of-ghana-cuts-monetary-policy-rate-to-11.html', date:new Date('2026-11-18')}
   ];
   function parseFeed(xml, src){
     var out=[];
