@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Clarisage Advisory | Market Insights & Intelligence</title>
+<title>Clarisage Advisory | Market Insights</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -221,7 +221,7 @@ footer::before{content:'';position:absolute;top:0;left:50%;transform:translateX(
     <li><a href="https://clarisageadvisory.github.io/clarisage/" target="_blank" style="color:rgb(var(--acc));font-family:'Inter',sans-serif;">Tax Calculator</a></li>
     <li><a href="index.html#contact">Contact</a></li>
   </ul>
-  <a href="index.html#contact" class="nav-cta">Get Started</a>
+  <a href="index.html#contact" class="nav-cta">Contact us</a>
 </nav>
 
 <!-- LIVE FX TICKER -->
@@ -236,12 +236,12 @@ footer::before{content:'';position:absolute;top:0;left:50%;transform:translateX(
   <div class="hero-orb hero-orb-1"></div>
   <div class="hero-orb hero-orb-2"></div>
   <div class="hero-content">
-    <div class="hero-eyebrow fade-up">Market Intelligence Hub</div>
-    <h1 class="hero-title fade-up delay-1">Live Markets.<br/><em>Sharper Decisions.</em></h1>
-    <p class="hero-sub fade-up delay-2">Real time foreign exchange, Ghanaian macroeconomic indicators, and Clarisage's own market commentary, equipping you with the intelligence to act with confidence.</p>
+    <div class="hero-eyebrow fade-up">Market Insights</div>
+    <h1 class="hero-title fade-up delay-1">Ghana rates<br/><em>and market news</em></h1>
+    <p class="hero-sub fade-up delay-2">Exchange rates, key figures on the Ghanaian economy and our comments on what they mean.</p>
     <div class="last-updated fade-up delay-3">
       <span class="pulse-dot"></span>
-      <span id="last-updated">Live data feed active</span>
+      <span id="last-updated">Loading exchange rates</span>
     </div>
   </div>
 </section>
@@ -252,7 +252,7 @@ footer::before{content:'';position:absolute;top:0;left:50%;transform:translateX(
     <div>
       <span class="section-tag">Foreign Exchange</span>
       <h2 class="section-title">GHS Live Exchange Rates</h2>
-      <p class="section-sub">Real time rates against major trading partners. Updated continuously throughout business hours.</p>
+      <p class="section-sub">The cedi against major currencies.</p>
     </div>
     <button class="refresh-btn" id="fx-refresh" onclick="loadFX(true)">Refresh</button>
   </div>
@@ -299,9 +299,9 @@ footer::before{content:'';position:absolute;top:0;left:50%;transform:translateX(
 <section id="macro">
   <div class="section-header">
     <div>
-      <span class="section-tag">Ghana Macro Snapshot</span>
+      <span class="section-tag">Ghana Economy</span>
       <h2 class="section-title">Macroeconomic Indicators</h2>
-      <p class="section-sub">Key economic data points shaping Ghana's investment landscape, refreshed as official figures are released.</p>
+      <p class="section-sub">Key figures on Ghana's economy, taken from official sources.</p>
     </div>
   </div>
 
@@ -318,9 +318,9 @@ footer::before{content:'';position:absolute;top:0;left:50%;transform:translateX(
 <section id="insights">
   <div class="section-header">
     <div>
-      <span class="section-tag">Clarisage Commentary</span>
+      <span class="section-tag">Our Comments</span>
       <h2 class="section-title">Market Insights & Analysis</h2>
-      <p class="section-sub">Weekly perspectives from Clarisage Advisory on Ghana's economic landscape, sector dynamics, and investment opportunities.</p>
+      <p class="section-sub">Our views on the economy, business sectors and investments in Ghana.</p>
     </div>
   </div>
 
@@ -342,11 +342,11 @@ footer::before{content:'';position:absolute;top:0;left:50%;transform:translateX(
 <!-- CTA -->
 <section id="cta-band">
   <div class="cta-band-inner">
-    <h2>Want a <em>Tailored Briefing</em> for Your Portfolio?</h2>
-    <p>Clarisage Advisory delivers bespoke market intelligence reports and quarterly portfolio reviews for institutional and high net worth clients across Ghana and West Africa.</p>
+    <h2>Need a report on the market?</h2>
+    <p>We prepare market reports and quarterly investment reviews for organisations and individuals in Ghana and West Africa.</p>
     <div class="cta-buttons">
-      <a href="index.html#contact" class="cta-btn-primary">Request Briefing</a>
-      <a href="index.html#calculators" class="cta-btn-outline">Explore Tools</a>
+      <a href="index.html#contact" class="cta-btn-primary">Contact us</a>
+      <a href="index.html#calculators" class="cta-btn-outline">Open the calculators</a>
     </div>
   </div>
 </section>
@@ -665,8 +665,8 @@ const INSIGHTS_DATA=[
     date:'May 2026',
     sector:'macro',
     sectorLabel:'Macro',
-    title:'Ghana\'s Disinflation Story: The Real Returns Now Favour Patience',
-    summary:'With Treasury Bill yields collapsing from 28% to under 5% in twelve months and inflation moderating below the policy rate, real returns on government paper have turned positive for the first time since 2022. We examine what this means for portfolio rebalancing, and why fixed income is no longer the easy trade it was.',
+    title:'Inflation Is Falling: What It Means for Your Savings',
+    summary:'Treasury Bill rates fell from 28% to under 5% in twelve months, and inflation is now below the policy rate. Returns on government securities are above inflation for the first time since 2022. We look at what this means for savers and why Treasury Bills no longer pay as much as before.',
     author:'Boakye Asamoah Boateng',
     role:'Managing Consultant'
   },
@@ -674,8 +674,8 @@ const INSIGHTS_DATA=[
     date:'Apr 2026',
     sector:'banking',
     sectorLabel:'Banking',
-    title:'Bank Earnings Season: Margin Compression Becomes the Story',
-    summary:'As policy rates ease, Ghanaian banks face the inevitable squeeze on net interest margins. Our analysis of Q1 disclosures from the top six banks reveals which institutions have diversified fee income most successfully, and which remain dangerously dependent on the Treasury carry trade.',
+    title:'Bank Results: Lower Interest Rates Reduce Profits',
+    summary:'As interest rates fall, banks in Ghana earn less on loans and Treasury Bills. We looked at the first quarter results of the top six banks to see which ones earn more from fees and which still depend heavily on Treasury Bills.',
     author:'Clarisage Research',
     role:'Banking Desk'
   },
@@ -683,8 +683,8 @@ const INSIGHTS_DATA=[
     date:'Apr 2026',
     sector:'tax',
     sectorLabel:'Tax & Regulation',
-    title:'Act 992 Compliance: What the New ORC Filing Regime Means for SMEs',
-    summary:'The Office of the Registrar of Companies has tightened enforcement of annual returns and beneficial ownership disclosures. Non compliance penalties are now being applied retroactively. We outline a 30 day compliance roadmap for SME directors.',
+    title:'Act 992 Compliance: What the ORC Filing Rules Mean for SMEs',
+    summary:'The Office of the Registrar of Companies is now stricter about annual returns and beneficial ownership filings. Penalties are also being applied to past years. We set out a 30 day plan to help SME directors catch up.',
     author:'Boakye Asamoah Boateng',
     role:'Managing Consultant'
   },
@@ -692,8 +692,8 @@ const INSIGHTS_DATA=[
     date:'Mar 2026',
     sector:'energy',
     sectorLabel:'Energy',
-    title:'The Effect of Cedi Stabilisation on Power Sector Costs',
-    summary:'A stronger cedi has materially reduced the dollar denominated cost burden on Ghana\'s power sector debt. We model the implications for ECG receivables, IPPs with USD PPAs, and sector wide tariff trajectories through 2027.',
+    title:'How a Stronger Cedi Affects Power Costs',
+    summary:'A stronger cedi has reduced the cost of the power sector\'s dollar debts. We look at what this could mean for ECG, the independent power producers and electricity tariffs up to 2027.',
     author:'Clarisage Research',
     role:'Infrastructure'
   },
@@ -701,8 +701,8 @@ const INSIGHTS_DATA=[
     date:'Mar 2026',
     sector:'agriculture',
     sectorLabel:'Agribusiness',
-    title:'Cocoa at GHS 3,100: Why the Producer Price Hike Still Falls Short',
-    summary:'COCOBOD\'s 12% increase in producer price looks generous on paper. Adjusted for cedi depreciation and London market gains, however, Ghanaian farmers are receiving roughly 65% of the FOB value, well below the 70% benchmark. We examine the structural reform options.',
+    title:'Cocoa at GHS 3,100: Is the New Producer Price Enough?',
+    summary:'COCOBOD raised the producer price by 12%. After allowing for the cedi and world prices, farmers receive about 65% of the export (FOB) value, below the 70% benchmark. We look at what could be changed.',
     author:'Clarisage Research',
     role:'Agriculture Desk'
   },
@@ -710,8 +710,8 @@ const INSIGHTS_DATA=[
     date:'Feb 2026',
     sector:'markets',
     sectorLabel:'Markets',
-    title:'GSE Composite Index: Beneath the Surface, A Quiet Rotation',
-    summary:'The headline index understates a meaningful sector rotation underway. Financial counters have lagged while consumer facing names and gold producers have outperformed. We update our recommended weights for the year ahead.',
+    title:'Ghana Stock Exchange: Which Sectors Are Doing Well',
+    summary:'The main index does not show the full picture. Bank shares have done less well, while consumer companies and gold producers have done better. We update our suggested mix of shares for the year ahead.',
     author:'Clarisage Research',
     role:'Equity Strategy'
   },
@@ -719,8 +719,8 @@ const INSIGHTS_DATA=[
     date:'Feb 2026',
     sector:'macro',
     sectorLabel:'Macro',
-    title:'IMF Programme Exit: Three Scenarios for Ghana After the Programme',
-    summary:'With the current ECF programme nearing its conclusion, we lay out three credible scenarios for fiscal and monetary policy thereafter, and the asset allocation implications of each. Our base case assumes continued discipline; the tail risk is meaningful.',
+    title:'After the IMF Programme: What Could Happen in Ghana',
+    summary:'The current IMF programme is close to ending. We describe three ways government spending and interest rates could go, and what each means for investors. We expect careful spending to continue, but there is a real risk that it does not.',
     author:'Boakye Asamoah Boateng',
     role:'Managing Consultant'
   }
